@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Backflow Testing in the Denver Metro Area | The Backflow Tester Guy</title>
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="canonical" href="https://backflowtesterguy.com/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="Backflow testing across the Denver metro area, in every municipality. Doug tests backflow preventers, the yearly test your water provider requires, for homes, sprinkler systems and businesses. Call (720) 327-2937.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: one sticky 3D stage that starts as the hero and walks through how a backflow preventer works, then calm light sections for proof, photos and contact. */
+:root{
+  color-scheme: light;
+  --bg:#ffffff;
+  --surface:#f5f5f7;
+  --text:#1d1d1f;
+  --muted:#5d5d63;
+  --brand:#1764c4;
+  --brand-ink:#0f4f9e;
+  --on-brand:#ffffff;
+  --line:#e2e2e7;
+  --night:#0b0d12;
+  --night-card:#161a22;
+  --on-night:#f5f5f7;
+  --night-muted:#a9b0bc;
+  --brass:#b98a3e;
+  --grass:#2f8a3e;
+  --star:#e8a317;
+  --font:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+@media (min-width:900px){body{padding-bottom:0}}
+img{max-width:100%;display:block}
+a{color:var(--brand-ink)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:8px}
+h1,h2,h3{margin:0;letter-spacing:0;line-height:1.05;text-wrap:balance;font-weight:700}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:41;background:var(--bg)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(1.8) blur(18px);backdrop-filter:saturate(1.8) blur(18px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.top.scrolled{border-bottom-color:var(--line)}
+header.top.dark{background:rgba(11,13,18,.72);border-bottom-color:rgba(255,255,255,.08)}
+header.top.dark .logo,header.top.dark nav.links a{color:var(--on-night)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:58px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);min-height:44px}
+.logo b{font-size:17px;font-weight:700;letter-spacing:0}
+nav.links{display:none;gap:30px}
+nav.links a{color:var(--text);text-decoration:none;font-size:14px;font-weight:500;opacity:.8;padding:12px 0}
+nav.links a:hover{opacity:1}
+.top .call{display:none}
+@media (min-width:900px){nav.links{display:flex}.top .call{display:inline-flex}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px/1 var(--font);text-decoration:none;border:0;cursor:pointer;transition:background .2s,transform .2s}
+.btn-main{background:var(--brand);color:var(--on-brand)}
+.btn-main:hover{background:var(--brand-ink)}
+.btn-main:active{transform:scale(.98)}
+.btn-line{background:transparent;color:var(--brand-ink);box-shadow:inset 0 0 0 1.5px var(--brand)}
+.btn-line:hover{background:#eef4fc}
+.top .btn{min-height:40px;padding:0 16px;font-size:14px}
+.btn svg{flex:none}
+
+/* story stage */
+.story{position:relative;height:400svh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--surface)}
+.stage canvas,.stage .still{position:absolute;inset:0;width:100%;height:100%}
+.stage .still{object-fit:cover;object-position:72% 50%}
+@media (min-width:900px){.stage .still{object-position:80% 50%}}
+.stage.live .still{display:none}
+.steps{position:relative;margin-top:-100svh}
+.step{min-height:100svh;display:flex;align-items:flex-end;padding-block:0 calc(100px + env(safe-area-inset-bottom,0px))}
+@media (min-width:900px){.step{align-items:center;padding-block:96px}}
+.step .wrap{width:100%}
+.card{max-width:440px;min-width:0}
+.card h2{font-size:clamp(32px,5vw,52px)}
+.card p{margin-top:12px;font-size:17px;line-height:1.5}
+@media (min-width:900px){.card p{font-size:19px;margin-top:16px}}
+.hero-card h1{font-size:clamp(42px,5.8vw,66px);letter-spacing:0;line-height:1}
+.hero-card h1 span{display:block;color:var(--brand)}
+.hero-card .lede{font-size:clamp(19px,2vw,22px);color:var(--muted);max-width:30ch}
+.hero-card .proof{margin-top:18px;font-size:15px;color:var(--muted);display:flex;gap:10px;align-items:center}
+.hero-card .proof img{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none}
+.hero-card .actions{display:none;gap:12px;margin-top:26px}
+@media (min-width:900px){.hero-card .actions{display:flex}}
+.scrollhint{margin-top:22px;font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.night{background:rgba(22,26,34,.86);color:var(--on-night);border-radius:22px;padding:20px 22px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.night p{color:var(--night-muted)}
+.night h2{color:#fff}
+@media (min-width:900px){.night{background:transparent;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* gauge */
+.gauge{display:flex;gap:16px;align-items:center;margin-top:18px;padding:14px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.gauge svg{flex:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.gauge b{display:block;color:#fff;font-size:17px}
+.gauge small{display:block;color:var(--night-muted);font-size:14px;line-height:1.4;margin-top:2px}
+.mob{display:none}
+@media (max-width:899px){
+  .desk{display:none}
+  .mob{display:inline}
+  .step{padding-block:0 calc(96px + env(safe-area-inset-bottom,0px))}
+  .night{background:transparent;padding:0;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .card h2{font-size:30px}
+  .card p{font-size:16px;margin-top:8px;line-height:1.45}
+  .step[data-step="0"]{padding-bottom:calc(152px + env(safe-area-inset-bottom,0px))}
+  .hero-card h1{font-size:40px}
+  .hero-card .lede{font-size:17px;margin-top:10px}
+  .hero-card .proof{font-size:14px;margin-top:12px}
+  .hero-card .proof img{width:32px;height:32px}
+  .scrollhint{display:none}
+  .gauge{margin-top:12px;padding:10px 12px;gap:12px}
+  .gauge svg{width:56px;height:56px}
+  .gauge small{display:none}
+  .gauge b{font-size:15px}
+}
+@media (max-width:899px) and (max-height:620px){.hero-card .proof{display:none}.hero-card h1{font-size:36px}.card h2{font-size:27px}}
+#needle{transform-origin:50px 50px;transform:rotate(var(--needle,-95deg))}
+
+/* sections */
+.band{padding-block:96px}
+.band.alt{background:var(--surface)}
+.head{max-width:720px;margin-bottom:44px}
+.head h2{font-size:clamp(36px,5.4vw,60px)}
+.head p{margin-top:16px;font-size:20px;color:var(--muted)}
+
+.need{display:grid;gap:0}
+@media (min-width:800px){.need{grid-template-columns:1fr 1fr;column-gap:48px}}
+.need div{padding-block:18px}
+.need h3{font-size:22px;letter-spacing:0}
+.need p{color:var(--muted);margin-top:6px}
+.fine{margin-top:22px;font-size:15px;color:var(--muted)}
+
+/* photos */
+.shots{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:900px){.shots{grid-template-columns:repeat(3,minmax(0,1fr));max-width:960px}}
+.shots figure{margin:0}
+.shots .ph{border-radius:18px;overflow:hidden;background:var(--line);aspect-ratio:1/1}
+.shots img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.shots figure:hover img{transform:scale(1.03)}
+.shots figcaption{font-size:15px;color:var(--muted);margin-top:10px;line-height:1.4}
+
+/* doug */
+.doug{display:grid;gap:40px;align-items:center}
+@media (min-width:900px){.doug{grid-template-columns:1fr 1fr;gap:64px}}
+.portrait{max-width:360px;border-radius:20px;overflow:hidden;background:var(--line);aspect-ratio:760/1118}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.door{display:block;width:240px;height:auto;margin-top:24px;border-radius:14px}
+.doug h2{font-size:clamp(36px,5vw,56px)}
+.doug p{color:var(--muted);margin-top:16px;font-size:19px}
+.saying{margin-top:28px;padding-left:18px;border-left:3px solid var(--brass)}
+.saying p{color:var(--text);font-size:21px;line-height:1.4;margin:0;font-weight:500}
+.saying span{display:block;font-size:15px;color:var(--muted);margin-top:8px}
+
+/* labeled models */
+.units{display:grid;gap:36px}
+@media (min-width:900px){.units{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}
+.units .ph{border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:var(--line)}
+.units img{width:100%;height:100%;object-fit:cover}
+.units h3{font-size:24px;margin-top:16px}
+.units p{color:var(--muted);margin-top:8px;font-size:17px}
+
+.mainunit{display:grid;gap:24px;align-items:center;margin-bottom:56px}
+@media (min-width:900px){.mainunit{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px}}
+.mainunit .cut{background:var(--surface);border-radius:22px;padding:28px;display:flex;justify-content:center}
+.mainunit .cut img{width:100%;max-width:520px;height:auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.18))}
+.mainunit .tag{font-size:14px;font-weight:700;color:var(--brand-ink);margin:0}
+.mainunit h3{font-size:clamp(30px,4vw,40px);margin-top:8px}
+.mainunit p{color:var(--muted);margin-top:12px;font-size:18px}
+.units .ph{background:var(--surface);padding:16px}
+.units .ph img{object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.16))}
+.kit{display:grid;gap:28px}
+.kit .shots{max-width:none}
+@media (min-width:900px){.kit{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}.kit .shots{grid-template-columns:minmax(0,1fr)}}
+.gear{display:grid;gap:20px}
+.gear figure{margin:0;background:var(--bg);border-radius:22px;padding:24px}
+.gear .cut{display:flex;justify-content:center;align-items:center;height:clamp(220px,56vw,330px)}
+.gear img{max-height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 12px 16px rgba(0,0,0,.18))}
+.gear figcaption{margin-top:18px;color:var(--muted);font-size:17px;line-height:1.4}
+.gear figcaption b{display:block;color:var(--text);font-size:21px;line-height:1.2;margin-bottom:4px}
+.bws{display:flex;gap:18px;align-items:center;margin-top:28px}
+.bws .door{margin-top:0;width:min(200px,42%);flex:none}
+.doug .bws p{margin:0;color:var(--text);font-size:17px;line-height:1.35}
+.bws b{display:block;font-size:20px;font-weight:700;margin-bottom:2px}
+
+@media (max-width:899px){
+  .pin .steps{position:sticky;top:0;height:100svh;margin-top:-100svh}
+  .pin .step{position:absolute;inset:0;min-height:0;opacity:0;pointer-events:none;will-change:opacity,transform}
+  .pin .step[data-step="0"]{opacity:1;pointer-events:auto}
+}
+.madeby{display:inline-flex;align-items:center;gap:12px;margin-top:10px;padding:10px 16px 10px 10px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--text);text-decoration:none;font-size:14px;line-height:1.3;justify-self:start}
+.madeby svg{flex:none;border-radius:9px}
+.madeby b{display:block;font-size:15px}
+.madeby span{color:var(--muted)}
+.madeby:hover{border-color:var(--muted)}
+
+.units .ph.photo{padding:0;background:var(--line)}
+.units .ph.photo img{object-fit:cover;filter:none}
+
+.tags{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;font-size:12.5px;font-weight:600;line-height:1;color:#fff;background:rgba(16,20,28,.78);border:1px solid rgba(255,255,255,.2);padding:5px 9px;border-radius:999px;will-change:transform,opacity}
+@media (max-width:899px){.tag{font-size:11.5px;padding:4px 7px}.stage .still{inset:5px 0 auto;height:clamp(170px,calc(100svh - 460px),calc(56svh - 64px));object-fit:contain;object-position:50% 50%;-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}}
+@media (max-width:899px) and (max-height:620px){.stage .still{height:clamp(170px,calc(100svh - 376px),calc(56svh - 64px))}}
+
+@media (min-width:900px){.need.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* reviews */
+.quotes{display:grid;gap:16px}
+@media (min-width:900px){.quotes{grid-template-columns:repeat(2,1fr);max-width:900px}}
+.quote{background:var(--bg);border-radius:22px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-width:0}
+.quote p{font-size:19px;line-height:1.45;color:var(--text)}
+.stars{display:flex;gap:2px;color:var(--star);margin-bottom:14px}
+.quote .who{font-size:15px;color:var(--muted)}
+.quote .who b{color:var(--text);font-weight:600}
+.more{margin-top:24px;font-size:16px}
+
+/* prep */
+.prep{display:grid;gap:16px;list-style:none;padding:0;margin:0}
+@media (min-width:860px){.prep{grid-template-columns:repeat(3,1fr)}}
+.prep li{padding-top:6px}
+.prep h3{font-size:22px;letter-spacing:0}
+.prep p{color:var(--muted);margin-top:8px}
+
+/* faq */
+.faq{max-width:800px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px;min-height:44px;font-weight:600;font-size:20px;letter-spacing:0}
+summary::-webkit-details-marker{display:none}
+summary svg{flex:none;transition:transform .3s;color:var(--muted)}
+details[open] summary svg{transform:rotate(45deg)}
+details .ans{padding-bottom:24px;color:var(--muted);max-width:64ch}
+
+/* contact */
+.contact{display:grid;gap:40px}
+@media (min-width:900px){.contact{grid-template-columns:1fr 1fr;align-items:start;gap:64px}}
+.contact h2{font-size:clamp(40px,6vw,64px)}
+.contact .sub{color:var(--muted);font-size:20px;margin-top:14px}
+.bigphone{display:inline-block;margin-top:28px;font-size:clamp(34px,5vw,48px);font-weight:700;letter-spacing:0;color:var(--text);text-decoration:none;min-height:44px}
+.bigphone:hover{color:var(--brand)}
+.rows{margin-top:24px;display:grid;gap:0}
+.row{display:flex;gap:14px;align-items:flex-start;padding-block:12px;color:var(--text);text-decoration:none}
+.row svg{flex:none;margin-top:3px;color:var(--brand)}
+.row small{display:block;color:var(--muted);font-size:14px}
+.row span{min-width:0;overflow-wrap:anywhere}
+.open{color:var(--grass);font-weight:600}
+.shut{color:var(--muted);font-weight:600}
+form{background:var(--surface);border-radius:24px;padding:28px;display:grid;gap:16px}
+form h3{font-size:24px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,textarea,select{font:inherit;font-size:17px;font-weight:400;padding:12px 14px;border:1px solid #d2d2d7;border-radius:12px;background:var(--bg);color:var(--text);min-height:48px;width:100%}
+input[type=file]{padding:10px;font-size:15px}
+textarea{min-height:100px;resize:vertical}
+form .btn{width:100%;min-height:52px}
+.preview{background:#e9f1fb;color:var(--text);border-radius:12px;padding:14px;font-size:16px}
+
+footer{padding-block:40px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+footer .wrap{display:grid;gap:8px}
+footer b{color:var(--text)}
+
+/* call bar */
+#callbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(1.8) blur(18px);backdrop-filter:saturate(1.8) blur(18px);border-top:1px solid var(--line);padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:1.5fr 1fr;gap:10px}
+#callbar .btn{min-height:52px}
+@media (min-width:900px){#callbar{display:none}}
+
+/* motion */
+.js .rise{transform:translateY(14px);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rise.in{transform:none}
+@media (prefers-reduced-motion:reduce){
+  .js .rise{transform:none;transition:none}
+  .shots img,summary svg,#needle,.btn{transition:none}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"The Backflow Tester Guy","description":"Backflow preventer testing in Denver, Colorado, from the owner of Blue Water Sprinklers.","telephone":"+17203272937","email":"bluewatersprinklers@hotmail.com","areaServed":"Denver, CO","address":{"@type":"PostalAddress","addressLocality":"Denver","addressRegion":"CO","postalCode":"80223","addressCountry":"US"},"openingHours":"Mo-Fr 07:30-18:00","sameAs":["https://www.facebook.com/BlueWaterSprinklers","https://www.yelp.com/biz/blue-water-sprinklers-denver-2"]}
+</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#main" aria-label="The Backflow Tester Guy, back to top">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#1764c4"/><path d="M5 17h5m10 0h5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><rect x="10" y="12" width="10" height="10" rx="2.5" fill="#d8a94f"/><path d="M15 12V8m-3.5 0h7" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <b>The Backflow Tester Guy</b>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#who">Who needs it</a>
+      <a href="#doug">Meet Doug</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <a class="btn btn-main call" href="tel:+17203272937"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>(720) 327-2937</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="story" id="how" aria-label="How a backflow preventer works, shown on a Febco 825YA">
+  <div class="stage" id="stage">
+    <picture><source media="(max-width: 899px)" srcset="img/valve-still-phone.jpg"><img class="still" src="img/valve-still.jpg" width="1600" height="1000" fetchpriority="high" alt="A 3D model of a brass Febco 825YA reduced pressure backflow preventer, standing on two legs with a blue shutoff handle on each and a round bolted cover on the front"></picture>
+    <canvas id="scene" aria-hidden="true"></canvas>
+  </div>
+  <div class="steps">
+    <div class="step" data-step="0">
+      <div class="wrap">
+        <div class="card hero-card">
+          <h1>Backflow testing <span>across the Denver area</span></h1>
+          <p class="lede">Your water provider requires a test on your backflow preventer every year, and Doug will come out and do it. He tests in Denver and all the municipalities around it.</p>
+          <div class="actions">
+            <a class="btn btn-main" href="tel:+17203272937">Call (720) 327-2937</a>
+            <a class="btn btn-line" href="#contact">Book a test</a>
+          </div>
+          <p class="proof"><img src="img/doug-face.jpg" width="160" height="160" alt="Doug in a cap, looking down at his test gauge"><span>Doug owns Blue Water Sprinklers and has been working on Denver-area sprinkler systems for more than 15 years.</span></p>
+          <p class="scrollhint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>Scroll down to see what the test checks</p>
+        </div>
+      </div>
+    </div>
+    <div class="step" data-step="1">
+      <div class="wrap">
+        <div class="card night">
+          <h2>Water should only go one way</h2>
+          <p>City water comes up one leg, pushes past two check valves, and heads back down the other leg to the building or the sprinklers.<span class="desk"> On a normal day, that is the only direction it ever travels.</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="step" data-step="2">
+      <div class="wrap">
+        <div class="card night">
+          <h2>When the pressure drops</h2>
+          <p><span class="desk">A water main breaks or someone opens a hydrant, and the pressure from the city falls. The water on your side, fertilizer and weed killer included, will then try to run backward. Both check valves snap shut. If one of them leaks, the relief valve in the middle opens and dumps that water out the bottom, so none of it reaches the drinking water.</span><span class="mob">When the city pressure falls, the water on your side will try to run backward. Both check valves snap shut, and if one leaks, the relief valve dumps that water out the bottom.</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="step" data-step="3">
+      <div class="wrap">
+        <div class="card night">
+          <h2>The yearly test</h2>
+          <p><span class="desk">Springs and rubber seals wear out, and there is no way to tell by looking at them. Doug connects his test kit to the test ports and reads the gauge. The first check valve has to hold at least 5 psi, and the relief valve has to open at 2 psi or more.</span><span class="mob">Springs and seals wear out, and there is no way to tell by looking. Doug connects his test kit to the test ports, and the first check valve has to hold at least 5 psi.</span></p>
+          <div class="gauge">
+            <svg width="92" height="92" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="47" fill="#22262e"/>
+              <circle cx="50" cy="50" r="41" fill="#f7f7f5"/>
+              <g id="ticks"></g>
+              <text x="50" y="84" font-size="7" font-weight="700" fill="#5d5d63" text-anchor="middle" letter-spacing=".5">PSID</text>
+              <g id="needle"><path d="M50 58 50 16" stroke="#111214" stroke-width="2.6" stroke-linecap="round"/></g>
+              <circle cx="50" cy="50" r="4.5" fill="#1d1d1f"/>
+            </svg>
+            <span><b id="reading">6.4 psi, holding</b><small>An example of a passing reading on the first check valve. If everything passes, you are set for the year.</small></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="who">
+  <div class="wrap">
+    <div class="head rise">
+      <h2>Who needs a test</h2>
+      <p>Water providers across Colorado require a test when a backflow preventer is installed and every year after that. Denver Water, for one, allows no exemptions and no grandfathering.</p>
+    </div>
+    <div class="need rise">
+      <div><h3>Sprinkler systems</h3><p>Irrigation backflows are tested as the water is turned on for the season, which Denver Water, for example, sets from May to September.</p></div>
+      <div><h3>Businesses</h3><p>Commercial and industrial water services need an approved assembly, and that assembly needs a test every year.</p></div>
+      <div><h3>Apartments and condos</h3><p>Water providers assess multi-family buildings based on the hazards at the site. Denver Water looks at single-family homes the same way.</p></div>
+      <div><h3>Fire lines</h3><p>Fire line services need an approved backflow assembly as well.</p></div>
+    </div>
+    <p class="fine rise">The details here come from Denver Water's backflow prevention program, which mails a reminder 30 days before your test is due. Other municipalities run their own programs under the same state rule, and Doug tests in all of them.</p>
+  </div>
+</section>
+
+<section class="band alt" id="rules" aria-labelledby="rules-h">
+  <div class="wrap">
+    <div class="head rise">
+      <h2 id="rules-h">The rules behind the test</h2>
+      <p>The yearly test is not just one city's policy. It comes from state and federal drinking water rules, so it applies in every municipality.</p>
+    </div>
+    <div class="need two rise">
+      <div><h3>State rules</h3><p>In Colorado, state drinking water rules (Regulation 11.39) require water providers to run cross-connection control programs. Testable backflow assemblies generally require testing at installation and annually by a certified technician.</p></div>
+      <div><h3>Federal role</h3><p>Under the Safe Drinking Water Act, the EPA sets national drinking water standards and provides cross-connection control guidance, while delegating primary enforcement to states.</p></div>
+    </div>
+    <p class="fine rise">Regulation 11.39 is the Backflow Prevention and Cross-Connection Control Rule in the Colorado Primary Drinking Water Regulations (5 CCR 1002-11).</p>
+  </div>
+</section>
+
+<section class="band" id="models" aria-labelledby="models-h">
+  <div class="wrap">
+    <div class="head rise">
+      <h2 id="models-h">Reduced pressure backflows, by model</h2>
+      <p>Each of these is a reduced pressure assembly, the type that can stop water that gets pushed backward as well as water that gets pulled backward. It has two check valves with a relief valve between them, and if a check starts to leak, the relief valve dumps water out the bottom before any of it can reach the city's line.</p>
+      <p>On the test, the first check has to hold at least 5 psi and the relief valve cannot open below 2 psi.</p>
+    </div>
+    <article class="mainunit rise">
+      <div class="cut"><img src="img/febco-825ya.webp" width="1016" height="878" loading="lazy" alt="A brass Febco 825YA reduced pressure assembly standing on two copper legs, with a blue Febco shutoff handle on each leg and a round bolted cover marked RP"></div>
+      <div>
+        <p class="tag">The one Doug works on most</p>
+        <h3>Febco 825YA</h3>
+        <p>This is the model in the animation at the top of the page, and the one Doug tests more than any other. It is a bronze assembly with both pipes pointing down, so it stands on two legs with a blue-handled shutoff valve on each one. The round bolted cover on the front, cast with the letters RP, is the relief valve. Febco makes it in sizes from 3/4 inch to 2 inches.</p>
+      </div>
+    </article>
+    <div class="units rise">
+      <article>
+        <div class="ph"><img src="img/watts-lf009m3-qt.webp" width="1100" height="723" loading="lazy" alt="A clean brass Watts LF009M3-QT reduced pressure assembly with four black-capped test cocks and a green ball valve handle"></div>
+        <h3>Watts LF009M3-QT</h3>
+        <p>A lead free bronze assembly, the QT standing for the quarter turn ball valves that shut it off at each end. It is rated for 175 psi, with the relief valve discharging through the fitting on the bottom. Watts has since replaced this model with a version that adds a flood sensor.</p>
+      </article>
+      <article>
+        <div class="ph"><img src="img/watts-009.webp" width="1100" height="856" loading="lazy" alt="A corroded green and bronze Watts 009 series reduced pressure assembly with three test cocks on top and a funnel underneath"></div>
+        <h3>Watts 009 series</h3>
+        <p>The data plate on this one has worn past reading, so the label stops at the series, although the two-bolt cover and the Watts handle make the family fairly clear. The handle on the left is a Wilkins, which suggests that at least one shutoff has been replaced at some point. Underneath, the funnel empties into an open drain, the gap of air between them being what keeps drain water from climbing back into the valve.</p>
+      </article>
+      <article>
+        <div class="ph"><img src="img/febco-860.webp" width="1100" height="905" loading="lazy" alt="A large gray Febco 860 series reduced pressure assembly with two round bolted covers and the relief valve hanging underneath"></div>
+        <h3>Febco 860 series</h3>
+        <p>The big one, set up in a mechanical room with a gate valve on each side. The body is epoxy coated ductile iron, and each check valve sits under its own bolted cover, so either one can be reached without opening the other. The relief valve hangs underneath and drains down into the pipe below it. Febco builds this series in sizes from 2 1/2 to 10 inches.</p>
+      </article>
+      <article>
+        <div class="ph"><img src="img/febco-825y.webp" width="765" height="311" loading="lazy" alt="A bronze Febco reduced pressure assembly in a straight run of copper pipe, with a round bolted cover marked RP and a blue shutoff handle on each side"></div>
+        <h3>Febco 825Y</h3>
+        <p>The straight-through relative of the 825YA above. It has the same round relief valve cover with RP cast into it, but the pipes run in a line, so it sits flat against a wall. The two check valves are in the angled housing on top.</p>
+      </article>
+      <article>
+        <div class="ph"><img src="img/zurn-wilkins-375.webp" width="1040" height="774" loading="lazy" alt="A blue Zurn Wilkins reduced pressure assembly with a red gate valve and black handwheel on each end and a white drain funnel underneath"></div>
+        <h3>Zurn Wilkins 375</h3>
+        <p>A larger one, this one a 4 inch, with a blue coated body and a red gate valve on each end. Both check valves sit under the single cover on top. The relief valve hangs underneath and drops into the white funnel, with a gap of air between them.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="head rise">
+      <h2 id="work-h">Doug and his test kit</h2>
+      <p>The backflow he works on most, and the gauge he tests it with.</p>
+    </div>
+    <div class="kit rise">
+      <div class="shots">
+        <figure><div class="ph"><img src="img/doug-workbench.jpg" width="900" height="900" loading="lazy" alt="Doug at a workbench with his test gauge in one hand, working on a brass Febco 825YA backflow preventer with a red hose connected to it"></div><figcaption>Doug with his test kit hooked up to a Febco 825YA.</figcaption></figure>
+        <figure><div class="ph"><img src="img/doug-test-port.jpg" width="900" height="900" loading="lazy" alt="Doug crouched beside a large blue backflow assembly with red shutoff valves, his test gauge hooked up to it"></div><figcaption>Testing a larger assembly on a job.</figcaption></figure>
+        <figure><div class="ph"><img src="img/gauge-hooked-up.jpg" width="900" height="900" loading="lazy" alt="Close view of the test gauge hanging below the brass backflow preventer, with a red hose running up to a test port"></div><figcaption>The gauge hooked up to a test port.</figcaption></figure>
+      </div>
+      <div class="gear">
+        <figure><div class="cut"><img src="img/febco-825ya.webp" width="1016" height="878" loading="lazy" alt="A brass Febco 825YA backflow preventer on two copper legs, with a blue Febco shutoff handle on each leg and a round bolted cover marked RP"></div><figcaption><b>The backflow Doug usually works on</b>A Febco 825YA, the same model as the animation at the top of the page.</figcaption></figure>
+        <figure><div class="cut"><img src="img/test-gauge.webp" width="525" height="900" loading="lazy" alt="A round differential pressure gauge with a black rim and a 0 to 15 psi scale, a small second gauge, red and blue valve knobs and a red hose"></div><figcaption><b>The test gauge Doug uses</b>It reads the pressure across each check valve, from 0 to 15 psi.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="doug">
+  <div class="wrap doug">
+    <div class="portrait rise"><img src="img/doug.jpg" width="760" height="1118" loading="lazy" alt="Doug holding his backflow test gauge while he works on a brass backflow preventer mounted on a wall"></div>
+    <div class="rise">
+      <h2>Meet Doug</h2>
+      <p>Doug owns Blue Water Sprinklers, a locally owned sprinkler company in Denver. He has been working on sprinkler systems around town for more than 15 years, and the backflow preventer is part of every one he works on. Now he tests them too.</p>
+      <p>He has been at it long enough that one customer on Yelp has used him for the better part of a decade.</p>
+      <div class="bws"><img class="door" src="img/truck-door.jpg" width="800" height="390" loading="lazy" alt="The Blue Water Sprinklers logo: blue water sprays over green grass"><p><b>Blue Water Sprinklers</b>Doug's sprinkler company. This is the logo on his truck.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="rev-h">
+  <div class="wrap">
+    <div class="head rise">
+      <h2 id="rev-h">Reviews</h2>
+      <p>From customers of Blue Water Sprinklers, Doug's sprinkler company.</p>
+    </div>
+    <div class="quotes rise">
+      <figure class="quote" style="margin:0"><div><div class="stars" role="img" aria-label="5 out of 5 stars"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="currentColor"/></svg><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="currentColor"/></svg><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="currentColor"/></svg><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="currentColor"/></svg><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="currentColor"/></svg></div><p data-review>Fair pricing, good communication, and no gimmicks. We've used Doug and team for the better part of a decade now.</p></div><figcaption class="who"><b>Andrew G.</b>, Yelp</figcaption></figure>
+      <figure class="quote" style="margin:0"><div><div class="stars" role="img" aria-label="5 out of 5 stars"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="currentColor"/></svg><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="currentColor"/></svg><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="currentColor"/></svg><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="currentColor"/></svg><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="currentColor"/></svg></div><p data-review>The technician took the time to explain to me WHY I needed certain repairs, and what work I could wait until the fall to get done. His prices are very reasonable.</p></div><figcaption class="who"><b>Teal O.</b>, Yelp</figcaption></figure>
+    </div>
+    <p class="more rise"><a href="https://www.yelp.com/biz/blue-water-sprinklers-denver-2" target="_blank" rel="noopener">Read all the reviews on Yelp</a></p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="prep-h">
+  <div class="wrap">
+    <div class="head rise">
+      <h2 id="prep-h">Before your test</h2>
+    </div>
+    <ul class="prep rise">
+      <li><h3>Turn the water on</h3><p>The test needs water pressure. If your sprinklers are still off for the winter, ask Doug about starting them up on the same trip.</p></li>
+      <li><h3>Clear a path</h3><p>Unlock the gate and keep any pets inside. The valve is usually by the house, where the sprinkler line comes up out of the ground.</p></li>
+      <li><h3>Have your letter handy</h3><p>If your water provider sent you a reminder, keep it close, since it has the information on the device that needs testing.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band alt" id="questions">
+  <div class="wrap">
+    <div class="head rise"><h2>Questions</h2></div>
+    <div class="faq rise">
+      <details><summary>What is backflow?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="ans">Backflow is water running the wrong way, from your property back into the city's drinking water. A backflow preventer is a valve that only lets water travel in one direction.</div></details>
+      <details><summary>How often does it need a test?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="ans">Once when it is installed and once a year after that. Denver Water sends a reminder 30 days before the test is due, and other providers send their own notices.</div></details>
+      <details><summary>Does my house need one?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="ans">For homes, your water provider decides based on the hazards at the site. If you have a sprinkler system or you received a reminder letter, call Doug and he will take a look.</div></details>
+      <details><summary>Does my business need this?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="ans">Yes. All businesses need to get their backflow tested once a year. If it fails, you have 15 days to fix it, or your water provider will turn off your water.</div></details>
+      <details><summary>What happens if I skip it?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="ans">If your test is overdue, Doug says to get it done within 15 days. In Denver, Denver Water mails three notices over about 60 days. If those go unanswered, they can disconnect the service and charge a $250 penalty, which is not refundable.</div></details>
+      <details><summary>What if it fails?<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="ans">Usually a seal, spring or seat has worn out. Doug will tell you what is wrong and what it takes to fix it before he does any work.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap contact">
+    <div class="rise">
+      <h2>Book a test</h2>
+      <p class="sub">Calling is the fastest way to reach Doug, although email works too.</p>
+      <a class="bigphone" href="tel:+17203272937">(720) 327-2937</a>
+      <div class="rows">
+        <a class="row" href="mailto:bluewatersprinklers@hotmail.com?subject=Backflow%20test"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span><small>Email</small>bluewatersprinklers@hotmail.com</span></a>
+        <div class="row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><small>Hours</small>Monday to Friday, 7:30 am to 6 pm. <span id="openstate"></span></span></div>
+        <div class="row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-6.6 8-13a8 8 0 0 0-16 0c0 6.4 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg><span><small>Area</small>Denver metro, all municipalities</span></div>
+      </div>
+    </div>
+    <form id="request" class="rise" novalidate>
+      <h3>Request a test</h3>
+      <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name"></label>
+      <label for="f-contact">Phone or email<input id="f-contact" name="contact" autocomplete="tel"></label>
+      <label for="f-address">Property address<input id="f-address" name="address" autocomplete="street-address"></label>
+      <label for="f-type">What is it for?
+        <select id="f-type" name="type"><option>Home sprinkler system</option><option>Business</option><option>Apartments or condos</option><option>Fire line</option><option>Not sure</option></select>
+      </label>
+      <label for="f-notes">Anything else?<textarea id="f-notes" name="notes" placeholder="Like the due date on the letter from your water provider"></textarea></label>
+      <button class="btn btn-main" type="submit">Send request</button>
+      <p class="preview" id="form-msg" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>The Backflow Tester Guy</b>. Backflow testing across the Denver metro area, from the owner of Blue Water Sprinklers. <a href="tel:+17203272937">(720) 327-2937</a></p>
+    <a class="madeby" href="https://crucibleinnovation.com" rel="noopener">
+      <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#0D0D0B"/><path d="M24 9A15 15 0 0 0 24 39" fill="none" stroke="#E8E4D8" stroke-width="5"/><g fill="#E8E4D8"><rect x="30.02" y="9.06" width="5.6" height="5.6"/><rect x="35.47" y="16.56" width="5.6" height="5.6"/><rect x="35.47" y="25.84" width="5.6" height="5.6"/><rect x="30.02" y="33.34" width="5.6" height="5.6"/></g><circle cx="24" cy="24" r="4.8" fill="#FF5B1F"/></svg>
+      <span><b>Made by Jacob Schopp</b>with Crucible Sites</span>
+    </a>
+  </div>
+</footer>
+
+<nav id="callbar" aria-label="Quick contact">
+  <a class="btn btn-main" href="tel:+17203272937"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call Doug</a>
+  <a class="btn btn-line" href="#contact">Book a test</a>
+</nav>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var head=document.getElementById('top');
+  addEventListener('scroll',function(){head.classList.toggle('scrolled',scrollY>8)},{passive:true});
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=document.querySelectorAll('.rise');
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')})}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});els.forEach(function(e){io.observe(e)})}
+  (function(){
+    var story=document.querySelector('.story'),steps=[].slice.call(document.querySelectorAll('.story .step'));
+    if(!story||steps.length<4)return;
+    var mq=matchMedia('(max-width: 899px)'),on=false,raf=0;
+    var cl=function(v){return v<0?0:v>1?1:v},ss=function(a,b,v){var x=cl((v-a)/(b-a));return x*x*(3-2*x)};
+    var win=[[-1,-0.9,0.12,0.3],[0.3,0.5,1.3,1.45],[1.45,1.62,2.15,2.3],[2.3,2.5,9,9.1]];
+    function paint(){raf=0;
+      if(!mq.matches){if(on){on=false;document.documentElement.classList.remove('pin');steps.forEach(function(s){s.style.opacity='';s.style.transform='';s.style.pointerEvents=''})}return}
+      if(!on){on=true;document.documentElement.classList.add('pin')}
+      var r=story.getBoundingClientRect(),tot=story.offsetHeight-innerHeight,t=cl(-r.top/Math.max(1,tot))*3;
+      steps.forEach(function(s,i){var w=win[i],o=ss(w[0],w[1],t)*(1-ss(w[2],w[3],t));
+        s.style.opacity=o.toFixed(3);s.style.transform=reduce?'':'translateY('+((1-ss(w[0],w[1],t))*14).toFixed(1)+'px)';s.style.pointerEvents=o>0.6?'auto':'none'});
+    }
+    function ask(){if(!raf)raf=requestAnimationFrame(paint)}
+    addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
+    if(mq.addEventListener)mq.addEventListener('change',ask);
+    paint();
+  })();
+  var f=document.getElementById('request');
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var m=document.getElementById('form-msg'),v=function(n){return (f.elements[n].value||'').trim()};
+    var say=function(s){m.textContent=s;m.hidden=false;m.scrollIntoView({block:'nearest'})};
+    if(!v('name')||!v('contact')){say('Add your name and a phone number or email so Doug can get back to you.');f.elements[v('name')?'contact':'name'].focus();return}
+    var body=['Name: '+v('name'),'Phone or email: '+v('contact'),'Property address: '+v('address'),'What it is for: '+v('type'),'Notes: '+v('notes')].join('\r\n');
+    say('Your email app should open with this filled in. Press send there, and attach a photo of the valve if you have one. If nothing opens, call (720) 327-2937.');
+    location.href='mailto:bluewatersprinklers@hotmail.com?subject='+encodeURIComponent('Backflow test request from '+v('name'))+'&body='+encodeURIComponent(body);
+  });
+  try{
+    var parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Denver',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+    var get=function(t){return (parts.find(function(p){return p.type===t})||{}).value};
+    var d=get('weekday'),mins=(+get('hour')%24)*60+(+get('minute'));
+    var open=['Mon','Tue','Wed','Thu','Fri'].indexOf(d)>-1&&mins>=450&&mins<1080;
+    var s=document.getElementById('openstate');s.textContent=open?'Open now.':'Closed right now, so leave a message or send an email.';s.className=open?'open':'shut';
+  }catch(e){}
+})();
+</script>
+
+<script type="module">
+const stage=document.getElementById('stage');
+const canvas=document.getElementById('scene');
+const story=document.querySelector('.story');
+const needle=document.getElementById('needle');
+const hdr=document.getElementById('top');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Number.isFinite(v)?Math.min(b,Math.max(a,v)):a;
+const fin=v=>Number.isFinite(v)?v:0;
+const ss=(a,b,v)=>{const x=clamp((v-a)/(b-a));return x*x*(3-2*x)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+function progress(){const r=story.getBoundingClientRect();const tot=story.offsetHeight-innerHeight;return clamp(-r.top/Math.max(1,tot))}
+const reading=document.getElementById('reading');
+const PASS=6.4;
+const psiDeg=v=>-135+v/15*270;
+function setNeedle(k){const v=PASS*k;if(needle)needle.style.setProperty('--needle',psiDeg(v)+'deg');if(reading)reading.textContent=k>0.98?PASS.toFixed(1)+' psi, holding':v.toFixed(1)+' psi'}
+(function(){const t=document.getElementById('ticks');if(!t)return;let h='';for(let i=0;i<=30;i++){const a=(psiDeg(i/2)-90)*Math.PI/180,big=i%10===0,mid=i%2===0,r1=big?30:mid?33:35;h+=`<line x1="${50+Math.cos(a)*r1}" y1="${50+Math.sin(a)*r1}" x2="${50+Math.cos(a)*39}" y2="${50+Math.sin(a)*39}" stroke="#1d1d1f" stroke-width="${big?2:mid?1.2:.7}"/>`}[0,5,10,15].forEach(v=>{const a=(psiDeg(v)-90)*Math.PI/180;h+=`<text x="${(50+Math.cos(a)*22).toFixed(1)}" y="${(50+Math.sin(a)*22+3).toFixed(1)}" font-size="9" font-weight="600" fill="#1d1d1f" text-anchor="middle">${v}</text>`});t.innerHTML=h})();
+setNeedle(1);
+
+async function start(){
+  if(window.__bfStarted)return;window.__bfStarted=true;
+  const THREE=await import('three');
+  const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+  let renderer;
+  const mobile=matchMedia('(max-width: 899px)').matches;
+  try{renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile||(devicePixelRatio||1)<2,powerPreference:'high-performance',preserveDrawingBuffer:!!window.__keepBuffer})}catch(e){return}
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.5:2));
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.05;
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.localClippingEnabled=true;
+  const scene=new THREE.Scene();
+  const pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+  const key=new THREE.DirectionalLight(0xffffff,1.4);key.position.set(3,5,4);scene.add(key);
+  const fill=new THREE.DirectionalLight(0xffffff,1.6);fill.position.set(-0.5,0.6,5);scene.add(fill);scene.add(new THREE.AmbientLight(0xffffff,.9));
+  const camera=new THREE.PerspectiveCamera(30,1,0.1,100);
+
+  // The model is a Febco 825YA reduced pressure assembly, laid out the way it looks from the front:
+  // two legs with blue shutoff handles pointing right, a bolted flange at the top of each leg,
+  // and the big round relief valve cover (cast "RP") in front of the body.
+  const cut=new THREE.Plane(new THREE.Vector3(0,0,-1),4);
+  const M=(o)=>new THREE.MeshPhysicalMaterial(o);
+  const C={clippingPlanes:[cut],side:THREE.DoubleSide};
+  const nz=document.createElement('canvas');nz.width=nz.height=128;const nx=nz.getContext('2d');const nd0=nx.createImageData(128,128);
+  for(let i=0;i<128*128;i++){const v=118+Math.random()*40;nd0.data[i*4]=nd0.data[i*4+1]=nd0.data[i*4+2]=v;nd0.data[i*4+3]=255}nx.putImageData(nd0,0,0);
+  const cast=new THREE.CanvasTexture(nz);cast.wrapS=cast.wrapT=THREE.RepeatWrapping;cast.repeat.set(5,3);
+  const CF={clippingPlanes:[cut],side:THREE.FrontSide};
+  const liner=M({color:0x57452a,metalness:0,roughness:.9,side:THREE.BackSide,clippingPlanes:[cut]});
+  const linerCu=M({color:0x5c3a28,metalness:0,roughness:.9,side:THREE.BackSide,clippingPlanes:[cut]});
+  const bronze=M({color:0xa3803f,metalness:.9,roughness:.5,bumpMap:cast,bumpScale:mobile?0:0.6,...CF});bronze.userData.inner=liner;
+  const bronzeD=M({color:0x7d6338,metalness:.72,roughness:.66,...CF});bronzeD.userData.inner=liner;
+  const copperC=M({color:0x8d5c40,metalness:.75,roughness:.5,...CF});copperC.userData.inner=linerCu;
+  const brass=M({color:0xc9a35c,metalness:1,roughness:.24});
+  const brassC=M({color:0xc9a35c,metalness:1,roughness:.24,...C});
+  const blueC=M({color:0x24418c,metalness:0,roughness:.6,...C});
+  const tapeC=M({color:0xbcd3e6,metalness:0,roughness:.8,...C});
+  const steel=M({color:0xd5d8de,metalness:1,roughness:.3});
+  const steelC=M({color:0xd5d8de,metalness:1,roughness:.3,...C});
+  const rubber=M({color:0x15161a,metalness:0,roughness:.7});
+  const g=new THREE.Group();scene.add(g);
+  const add=(geo,mat,x=0,y=0,z=0,parent=g)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);parent.add(m);if(mat.userData.inner)m.add(new THREE.Mesh(geo,mat.userData.inner));return m};
+  const cyl=(r,h,seg=40,open=false)=>new THREE.CylinderGeometry(r,r,h,seg,1,open);
+  const GY=-1.75, LX=1.0, BY=0.38, BR=0.3, VY=-0.45;
+  const UP=new THREE.Vector3(0,1,0);
+  const along=(v)=>new THREE.Quaternion().setFromUnitVectors(UP,v.clone().normalize());
+
+  // handle face: ON / OFF marks and a blank name plate, laid out like the real handle
+  const hc=document.createElement('canvas');hc.width=640;hc.height=120;const hx=hc.getContext('2d');
+  hx.fillStyle='#24418c';hx.fillRect(0,0,640,120);
+  hx.fillStyle='#f2f4f8';hx.font='700 22px Arial, sans-serif';hx.textBaseline='middle';hx.fillText('ON',36,40);hx.fillText('OFF',36,84);
+  hx.strokeStyle='#f2f4f8';hx.lineWidth=5;hx.strokeRect(150,34,300,54);
+  const hTex=new THREE.CanvasTexture(hc);hTex.colorSpace=THREE.SRGBColorSpace;hTex.anisotropy=4;
+  const labelM=M({map:hTex,metalness:0,roughness:.6,clippingPlanes:[cut]});
+
+  for(const s of [-1,1]){
+    const x=s*LX;
+    // copper stub with its coupling, thread tape, then the shutoff valve
+    add(cyl(0.2,0.16,36),bronzeD,x,GY+0.08,0);
+    add(cyl(0.14,0.74,36,true),copperC,x,-1.24,0);
+    add(cyl(0.155,0.05,36,true),copperC,x,-1.12,0);
+    add(cyl(0.148,0.045,36,true),tapeC,x,-0.85,0);
+    const v=add(new THREE.SphereGeometry(0.25,48,32),bronze,x,VY,0);v.scale.set(1,1.15,1);
+    for(const e of [-1,1])add(cyl(0.225,0.14,6),bronze,x,VY+e*0.33,0);
+    add(new THREE.SphereGeometry(0.17,40,24),steelC,x,VY,0);
+    add(new THREE.BoxGeometry(0.3,0.22,0.03),steelC,x+0.03,VY,0.27);
+    const nut=add(cyl(0.065,0.06,6),brassC,x-0.04,VY,0.31);nut.rotation.x=Math.PI/2;
+    add(new THREE.BoxGeometry(1.02,0.2,0.04),blueC,x+0.66,VY,0.3);
+    const tip=add(cyl(0.1,0.04,28),blueC,x+1.17,VY,0.3);tip.rotation.x=Math.PI/2;
+    add(new THREE.PlaneGeometry(1.02,0.2),labelM,x+0.66,VY,0.3215);
+    add(cyl(0.26,0.12,6),bronze,x,VY+0.47,0);
+    // elbow up into the body, with the bolted union flange set at 45 degrees
+    const p=new THREE.CurvePath();
+    p.add(new THREE.LineCurve3(new THREE.Vector3(x,0.06,0),new THREE.Vector3(x,0.12,0)));
+    p.add(new THREE.QuadraticBezierCurve3(new THREE.Vector3(x,0.12,0),new THREE.Vector3(x,BY,0),new THREE.Vector3(s*0.74,BY,0)));
+    p.add(new THREE.LineCurve3(new THREE.Vector3(s*0.74,BY,0),new THREE.Vector3(s*0.7,BY,0)));
+    add(new THREE.TubeGeometry(p,60,0.22,32),bronze);
+    const F=new THREE.Group();F.position.set(s*0.925,0.3,0);F.quaternion.copy(along(new THREE.Vector3(-s,1,0)));g.add(F);
+    add(cyl(0.34,0.13,40),bronze,0,0,0,F);
+    add(new THREE.BoxGeometry(1.0,0.13,0.26),bronze,0,0,0,F);
+    for(const e of [-1,1]){add(cyl(0.035,0.36,12),steel,e*0.41,0,0,F);for(const k of [-1,1])add(cyl(0.07,0.06,6),steel,e*0.41,k*0.16,0,F)}
+  }
+  // main body behind the cover
+  const body=add(cyl(BR,1.44,56,true),bronze,0,BY,0);body.rotation.z=Math.PI/2;
+  // two Y pattern check valves. Water runs right to left, so each one opens down and to the left.
+  const q=along(new THREE.Vector3(-1,-1,0));
+  class Helix extends THREE.Curve{getPoint(t,o=new THREE.Vector3()){const a=t*Math.PI*2*4;return o.set(Math.cos(a)*0.11,t,Math.sin(a)*0.11)}}
+  const helix=new THREE.TubeGeometry(new Helix(),160,0.02,8);
+  const checks=[0.42,-0.2].map(x0=>{
+    const S=new THREE.Group();S.position.set(x0,BY,0);S.quaternion.copy(q);g.add(S);
+    add(cyl(0.24,0.36,40,true),bronze,0,0.46,0,S);
+    add(cyl(0.26,0.08,40),bronze,0,0.66,0,S);
+    const seat=add(new THREE.TorusGeometry(0.21,0.035,16,56),brassC,0,0,0,S);seat.rotation.x=Math.PI/2;
+    const P=new THREE.Group();S.add(P);
+    add(cyl(0.2,0.025,40),rubber,0,0.035,0,P);
+    add(cyl(0.2,0.07,40),brass,0,0.08,0,P);
+    add(cyl(0.03,0.3,14),steel,0,0.26,0,P);
+    const spring=add(helix,steel,0,0,0,S);
+    return {P,spring};
+  });
+  const setCheck=(c,o)=>{c.P.position.y=o;const b=o+0.12;c.spring.position.y=b;c.spring.scale.y=Math.max(0.05,0.6-b)};
+  // relief valve: the round bolted cover up front, and the port under the middle chamber
+  const RX=0.52, CX=0.2, CY=0.43, CR=0.62;
+  const rh=add(cyl(0.56,0.4,56,true),bronze,CX,CY,0.3);rh.rotation.x=Math.PI/2;
+  const cov=add(cyl(CR,0.07,64),bronze,CX,CY,0.535);cov.rotation.x=Math.PI/2;
+  const bc=document.createElement('canvas');bc.width=bc.height=512;const bx=bc.getContext('2d');
+  bx.fillStyle='#707070';bx.fillRect(0,0,512,512);
+  const dg=bx.createRadialGradient(256,256,0,256,256,200);dg.addColorStop(0,'#b4b4b4');dg.addColorStop(.8,'#a4a4a4');dg.addColorStop(1,'#707070');
+  bx.fillStyle=dg;bx.beginPath();bx.arc(256,256,200,0,Math.PI*2);bx.fill();
+  bx.strokeStyle='#c8c8c8';bx.lineWidth=30;bx.lineCap='butt';bx.beginPath();bx.moveTo(256+Math.cos(-0.36)*120,256+Math.sin(-0.36)*120);bx.lineTo(256+Math.cos(-0.36)*256,256+Math.sin(-0.36)*256);bx.stroke();
+  bx.fillStyle='#585858';bx.font='700 64px Arial, sans-serif';bx.textAlign='center';bx.textBaseline='middle';bx.fillText('R P',250,236);
+  const bump=new THREE.CanvasTexture(bc);
+  add(new THREE.CircleGeometry(CR-0.01,64),M({color:0xa8884c,metalness:.8,roughness:.52,bumpMap:bump,bumpScale:4,clippingPlanes:[cut]}),CX,CY,0.572);
+  for(let i=0;i<8;i++){const a=i/8*Math.PI*2-0.06;const b=add(cyl(0.055,0.06,6),steelC,CX+Math.cos(a)*0.53,CY+Math.sin(a)*0.53,0.6);b.rotation.x=Math.PI/2}
+  // the fitting on top of the cover, where a test hose goes on
+  const rad=new THREE.Vector3(Math.cos(1.92),Math.sin(1.92),0), qr=along(rad);
+  const onRad=(geo,mat,d)=>{const m=add(geo,mat,CX+rad.x*d,CY+rad.y*d,0.42);m.quaternion.copy(qr);return m};
+  onRad(cyl(0.1,0.24,24),bronze,CR+0.02);onRad(cyl(0.055,0.2,20),brassC,CR+0.22);onRad(cyl(0.085,0.09,6),brassC,CR+0.3);
+  const topTip=new THREE.Vector3(CX+rad.x*(CR+0.36),CY+rad.y*(CR+0.36),0.42);
+  add(cyl(0.16,0.4,36,true),bronze,RX,-0.1,0);
+  add(cyl(0.2,0.07,36,true),bronzeD,RX,-0.31,0);
+  const rseat=add(new THREE.TorusGeometry(0.125,0.03,14,40),brassC,RX,0.05,0);rseat.rotation.x=Math.PI/2;
+  const relief=new THREE.Group();relief.position.set(RX,0,0);g.add(relief);
+  add(cyl(0.13,0.05,36),rubber,0,0,0,relief);add(cyl(0.1,0.05,36),brass,0,-0.05,0,relief);add(cyl(0.025,0.2,12),steel,0,-0.17,0,relief);
+  // test cocks: one on each end of the body, plus the one on the inlet shutoff valve
+  const tcs=[new THREE.Vector3(0.88,0.3,0.2),null,new THREE.Vector3(-0.62,0.46,0.2)];
+  for(const t of tcs){ if(!t)continue;
+    const st=add(cyl(0.05,0.18,20),brassC,t.x,t.y,t.z+0.08);st.rotation.x=Math.PI/2;
+    const hd=add(cyl(0.075,0.06,6),brassC,t.x,t.y,t.z+0.18);hd.rotation.x=Math.PI/2;
+  }
+  const t1=add(cyl(0.05,0.3,18),brassC,LX-0.27,VY-0.12,0);t1.rotation.z=Math.PI/2;
+  const t1h=add(cyl(0.07,0.06,6),brassC,LX-0.43,VY-0.12,0);t1h.rotation.z=Math.PI/2;
+
+  // backflow test kit: differential gauge, three valves, three hoses to the test cocks
+  const kit=new THREE.Group();kit.position.set(-0.95,1.3,0.9);kit.rotation.y=0.3;g.add(kit);kit.visible=false;
+  const plastic=M({color:0x202227,metalness:.1,roughness:.55,clearcoat:.4});
+  const box=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.36,0.22),plastic);box.position.y=-0.48;kit.add(box);
+  const bezel=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.4,0.14,72),plastic);bezel.rotation.x=Math.PI/2;kit.add(bezel);
+  const fc=document.createElement('canvas');fc.width=fc.height=512;const fx=fc.getContext('2d');
+  fx.fillStyle='#f7f7f5';fx.beginPath();fx.arc(256,256,256,0,Math.PI*2);fx.fill();
+  const ang=v=>(-135+v/15*270-90)*Math.PI/180;
+  fx.strokeStyle='#1d1d1f';fx.lineCap='round';
+  for(let i=0;i<=30;i++){const A=ang(i/2),big=i%10===0,mid=i%2===0,r1=big?178:mid?198:210;fx.lineWidth=big?9:mid?5:3;fx.beginPath();fx.moveTo(256+Math.cos(A)*r1,256+Math.sin(A)*r1);fx.lineTo(256+Math.cos(A)*232,256+Math.sin(A)*232);fx.stroke()}
+  fx.fillStyle='#1d1d1f';fx.font='600 52px Figtree, sans-serif';fx.textAlign='center';fx.textBaseline='middle';
+  [[0],[5],[10],[15]].forEach(([v])=>{const A=ang(v);fx.fillText(String(v),256+Math.cos(A)*130,256+Math.sin(A)*130)});
+  fx.font='700 34px Figtree, sans-serif';fx.fillStyle='#5d5d63';fx.fillText('PSID',256,370);
+  const faceTex=new THREE.CanvasTexture(fc);faceTex.colorSpace=THREE.SRGBColorSpace;faceTex.anisotropy=4;
+  const gface=new THREE.Mesh(new THREE.CircleGeometry(0.34,72),new THREE.MeshPhysicalMaterial({map:faceTex,roughness:.35,clearcoat:1,clearcoatRoughness:.05}));gface.position.z=0.072;kit.add(gface);
+  const needleG=new THREE.Group();needleG.position.z=0.085;kit.add(needleG);
+  const nd=new THREE.Mesh(new THREE.BoxGeometry(0.018,0.3,0.01),M({color:0x111214,roughness:.4}));nd.position.y=0.12;needleG.add(nd);
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,0.03,24),plastic);hub.rotation.x=Math.PI/2;hub.position.z=0.09;kit.add(hub);
+  const knobCols=[0xd63a2f,0x1764c4,0xe8b400];
+  knobCols.forEach((c,i)=>{const k=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.07,24),M({color:c,roughness:.35,clearcoat:.6}));k.rotation.x=Math.PI/2;k.position.set(-0.28+i*0.28,-0.48,0.14);kit.add(k)});
+  kit.updateMatrixWorld(true);g.updateMatrixWorld(true);
+  const hoseMats=[];
+  const ends=[[new THREE.Vector3(tcs[0].x,tcs[0].y,tcs[0].z+0.22),new THREE.Vector3(0,-0.05,0.3)],[topTip,new THREE.Vector3(rad.x*0.25,rad.y*0.25,0.12)],[new THREE.Vector3(tcs[2].x,tcs[2].y,tcs[2].z+0.22),new THREE.Vector3(0,-0.05,0.3)]];
+  [[0,0xd63a2f,0.28],[1,0x1764c4,0.0],[2,0xe8b400,-0.28]].forEach(([i,col,px])=>{const [tip,ap]=ends[i];
+    const port=kit.localToWorld(new THREE.Vector3(px,-0.66,0));
+    const mid=tip.clone().add(port).multiplyScalar(.5).add(new THREE.Vector3(0,i===1?0.05:-0.4,0.45));
+    const c=new THREE.CatmullRomCurve3([tip,tip.clone().add(ap),mid,port.clone().add(new THREE.Vector3(0,-0.22,0.05)),port]);
+    const m=new THREE.MeshPhysicalMaterial({color:col,roughness:.42,clearcoat:.3,transparent:true,opacity:0});hoseMats.push(m);
+    const h=new THREE.Mesh(new THREE.TubeGeometry(c,100,0.032,14),m);h.visible=false;h.userData.hose=true;g.add(h)});
+  // contact shadow
+  const sc=document.createElement('canvas');sc.width=sc.height=256;const sx=sc.getContext('2d');
+  const rg=sx.createRadialGradient(128,128,0,128,128,128);rg.addColorStop(0,'rgba(0,0,0,.32)');rg.addColorStop(1,'rgba(0,0,0,0)');sx.fillStyle=rg;sx.fillRect(0,0,256,256);
+  const shadowM=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false});
+  const shadow=new THREE.Mesh(new THREE.PlaneGeometry(5.6,2.5),shadowM);shadow.rotation.x=-Math.PI/2;shadow.position.set(0.45,GY+0.001,0);g.add(shadow);
+
+  // water particles. Clean water comes up the right leg and leaves down the left one.
+  const V=(x,y)=>new THREE.Vector3(x,y,0);
+  const path=new THREE.CatmullRomCurve3([V(LX,GY),V(LX,0.0),V(0.93,0.28),V(0.7,BY),V(0.42,BY),V(0.1,BY),V(-0.2,BY),V(-0.7,BY),V(-0.93,0.28),V(-LX,0.0),V(-LX,GY)],false,'centripetal');
+  const backPath=new THREE.CatmullRomCurve3([V(-LX,GY),V(-LX,0.0),V(-0.93,0.28),V(-0.7,BY),V(-0.25,BY),V(0.1,BY-0.06),V(0.4,0.2),V(RX,0.02),V(RX,-0.4),V(RX,-1.0),V(RX,GY+0.05)],false,'centripetal');
+  const N=mobile?90:150;
+  const dot=new THREE.SphereGeometry(0.034,10,8);
+  const mkSet=(col,n)=>{const m=new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0,depthTest:false,blending:THREE.AdditiveBlending});const im=new THREE.InstancedMesh(dot,m,n);im.renderOrder=10;im.frustumCulled=false;g.add(im);return im};
+  const fwd=mkSet(0x5fb8ff,N),back=mkSet(0xc2873a,N);
+  const seeds=Float32Array.from({length:N},()=>Math.random());
+  const jit=Float32Array.from({length:N*2},()=>(Math.random()-.5)*0.14);
+  const tmp=new THREE.Object3D(),pt=new THREE.Vector3();
+  function placeSet(im,fn,n){for(let i=0;i<n;i++){pt.set(0,0,0);fn(i,pt);if(!Number.isFinite(pt.x+pt.y+pt.z))pt.set(0,-9,0);tmp.position.copy(pt);tmp.updateMatrix();im.setMatrixAt(i,tmp.matrix)}im.instanceMatrix.needsUpdate=true}
+
+  const tagBox=document.createElement('div');tagBox.className='tags';tagBox.setAttribute('aria-hidden','true');stage.appendChild(tagBox);
+  const mkTag=(txt,x,y,dx,dy,key)=>{const el=document.createElement('span');el.className='tag';el.textContent=txt;tagBox.appendChild(el);return {el,p:new THREE.Vector3(x,y,0),dx,dy,key}};
+  const tags=[
+    mkTag('City water in',LX,GY,0,20,'flow'),
+    mkTag(mobile?'Out':'Out to the building',-LX,GY,0,20,'flow'),
+    mkTag(mobile?'Check 1':'Check valve 1',0.42,BY+0.3,mobile?14:26,-22,'chk'),
+    mkTag(mobile?'Check 2':'Check valve 2',-0.2,BY+0.3,mobile?-14:-26,mobile?-46:-22,'chk'),
+    mkTag('Dirty water pushing back',-LX,GY,mobile?38:0,20,'bk'),
+    mkTag(mobile?'Relief valve':'Relief valve dumps it',RX,-0.34,mobile?52:84,0,'bk'),
+    mkTag(mobile?'Test gauge':"Doug's test gauge",-0.95,1.3+0.4,0,-18,'test')];
+  const tv=new THREE.Vector3();
+  const light=new THREE.Color(0xf5f5f7),dark=new THREE.Color(0x0b0d12),bg=new THREE.Color();
+  let W=0,H=0;
+  function size(){W=stage.clientWidth;H=stage.clientHeight;if(!W||!H)return;renderer.setSize(W,H,false);camera.aspect=W/H;
+    const tan=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+    const desk=W>=900;
+    if(desk){
+      const hF=(3.6/0.78)/(2*tan), wF=(4.0/0.54)/(2*tan*camera.aspect);
+      camera.userData.dist=Math.max(hF,wF);
+      camera.setViewOffset(W,H,-W*0.2,0,W,H);
+    }else{
+      // phones: the model gets the top part of the screen, the text gets the rest
+      const y0=64, y1=Math.max(y0+170,Math.min(H*0.56,H-(H<=620?312:396)));
+      const region=(y1-y0)/H;
+      const hF=(3.5/(region*0.94))/(2*tan), wF=(4.0/0.94)/(2*tan*camera.aspect);
+      camera.userData.dist=Math.max(hF,wF);
+      camera.userData.off=H/2-(y0+y1)/2;camera.setViewOffset(W,H,0,camera.userData.off,W,H);
+    }
+    camera.updateProjectionMatrix()}
+  size();addEventListener('resize',size);
+
+  const yawAt=t=>t<1?lerp(0.3,0.06,ss(0,1,t)):t<2?lerp(0.06,0.02,ss(1,2,t)):lerp(0.02,0.22,ss(2,3,t));
+  let visible=true,first=true,clock=0,last=performance.now();
+  new IntersectionObserver(es=>{const e=es[es.length-1];if(!e)return;visible=e.isIntersecting;if(visible)loop()}).observe(stage);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)loop()});
+  let raf=0;
+  const tgt=new THREE.Vector3(0.4,-0.12,0);
+  function frame(now){
+    raf=0;
+    if(!stage.isConnected)return;
+    if(!W||!H){size();if(!W||!H)return}
+    try{
+    const dt=Math.min(.05,Math.max(0,fin((now-last)/1000)));last=now;if(!reduce)clock+=dt;
+    const t=progress()*3;
+    const night=ss(0.3,0.9,t), open=ss(0.15,0.75,t)*(1-ss(2.15,2.5,t)), flow=ss(0.5,1.0,t)*(1-ss(1.45,1.85,t)), bk=ss(1.5,1.95,t)*(1-ss(2.05,2.3,t)), test=ss(2.4,2.85,t);
+    const sr=stage.getBoundingClientRect();
+    // before the first scroll the stage sits below the header, so lift the model by that much to keep it clear of the headline
+    if(W<900)camera.setViewOffset(W,H,0,camera.userData.off+Math.max(0,sr.top),W,H);hdr.classList.toggle('dark',night>0.5&&sr.bottom>70);
+    bg.copy(light).lerp(dark,night);renderer.setClearColor(bg);stage.style.backgroundColor='#'+bg.getHexString();
+    cut.constant=lerp(4,0,open);
+    shadowM.opacity=1-night;
+    setCheck(checks[0],0.2*flow);
+    setCheck(checks[1],0.2*flow+0.06*bk);
+    relief.position.y=lerp(0,-0.2,bk);
+    g.children.forEach(c=>{if(c.userData.hose)c.visible=test>0.01});hoseMats.forEach(m=>m.opacity=test);
+    kit.visible=test>0.01;const ks=0.6+0.4*test;kit.scale.setScalar(ks);
+    const psi=PASS*ss(2.7,2.97,t);needleG.rotation.z=-(-135+psi/15*270)*Math.PI/180;
+    fwd.material.opacity=flow*0.95;back.material.opacity=bk;
+    const sp=clock*0.11;
+    placeSet(fwd,(i,p)=>{path.getPointAt(clamp(fin((seeds[i]+sp)%1)),p);p.x+=jit[i*2]*0.7;p.z+=jit[i*2+1]*0.7},N);
+    placeSet(back,(i,p)=>{backPath.getPointAt(clamp(fin((seeds[i]+sp*0.8)%1)),p);p.x+=jit[i*2]*0.6;p.z+=jit[i*2+1]*0.6},N);
+    const yaw=yawAt(t)+(reduce?0:Math.sin(clock*0.35)*0.05*(1-test*0.6));
+    const el=lerp(0.14,0.1,ss(0.15,0.75,t));
+    const d=camera.userData.dist;
+    camera.position.set(tgt.x+Math.sin(yaw)*Math.cos(el)*d,tgt.y+Math.sin(el)*d,tgt.z+Math.cos(yaw)*Math.cos(el)*d);
+    camera.lookAt(tgt);
+    setNeedle(ss(2.7,2.97,t));
+    renderer.render(scene,camera);
+    const cutOpen=ss(0.15,0.75,t);
+    const show={flow:flow,chk:Math.max(flow,bk)*cutOpen,bk:bk,test:ss(2.6,2.9,t)};
+    for(const T of tags){const o=show[T.key];if(o<0.02){if(T.on){T.el.style.opacity='0';T.on=false}continue}
+      tv.copy(T.p).applyMatrix4(g.matrixWorld).project(camera);
+      T.el.style.transform='translate(-50%,-50%) translate('+((tv.x*.5+.5)*W+T.dx).toFixed(1)+'px,'+((-tv.y*.5+.5)*H+T.dy).toFixed(1)+'px)';
+      T.el.style.opacity=o.toFixed(2);T.on=true}
+    if(first){first=false;stage.classList.add('live')}
+    }catch(err){if(window.__dbg)console.error(err);return}
+    if(visible&&!document.hidden&&!reduce)loop();
+  }
+  function loop(){if(!raf)raf=requestAnimationFrame(frame)}
+  addEventListener('scroll',loop,{passive:true});
+  loop();
+  window.__sceneReady=true;
+}
+const go=()=>start().catch((e)=>{if(window.__dbg)console.error(e)});
+if(document.readyState==='complete')setTimeout(go,50);else addEventListener('load',()=>setTimeout(go,50));
+</script>
+
+
+</body></html>
